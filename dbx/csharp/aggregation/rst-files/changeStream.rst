@@ -1,27 +1,15 @@
+To use the {+csharp-driver-full+} to add a ``$changeStream`` stage to an
+aggregation pipeline, call the
+`ChangeStream() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.ChangeStream.html>`__
+method on a ``PipelineDefinition`` object.
 
-.. sharedinclude:: dbx/csharp/aggregation/method-intro.rst
+The following example creates a pipeline stage that returns a change stream
+cursor:
 
-   .. replacement:: stage-name
-
-      ``$changeStream`` 
-  
-   .. replacement:: method-name-and-link 
-
-      `ChangeStream() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.ChangeStream.html>`__
-
-   .. replacement:: stage-specific-info
-   
-   .. replacement:: method-description
-
-      returns a change stream cursor:
-
-   .. replacement:: more-method-description
-
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start changeStream
-   :end-before: // end changeStream
+.. literalinclude:: /code-examples/tested/csharp/driver/Aggregation/Builders/ChangeStream.snippet.change-stream.cs
    :language: csharp
-   :dedent: 8
+   :copyable: true
+   :category: usage example
 
 You can use a `ChangeStreamStageOptions <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.ChangeStreamStageOptions.html>`__
 object to customize the behavior of the change stream.
@@ -33,11 +21,10 @@ example, but specifies the following options:
 - The ``StartAtOperationTime`` option specifies the logical starting point for the
   change stream.
 
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start changeStreamOptions
-   :end-before: // end changeStreamOptions
+.. literalinclude:: /code-examples/tested/csharp/driver/Aggregation/Builders/ChangeStream.snippet.change-stream-options.cs
    :language: csharp
-   :dedent: 8 
+   :copyable: true
+   :category: usage example
 
 .. note:: Prefer the ``Watch()`` Method
 
@@ -45,4 +32,3 @@ example, but specifies the following options:
    of this aggregation stage. Use the ``ChangeStream()`` method
    only if subsequent stages project away the resume token (``_id``) or if you don't
    want the resulting cursor to automatically resume.
-
