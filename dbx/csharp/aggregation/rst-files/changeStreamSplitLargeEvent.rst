@@ -1,22 +1,12 @@
-.. sharedinclude:: dbx/csharp/aggregation/method-intro.rst
+To use the {+csharp-driver-full+} to add a ``$changeStreamSplitLargeEvent``
+stage to an aggregation pipeline, call the
+`ChangeStreamSplitLargeEvent() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.ChangeStreamSplitLargeEvent.html>`__
+method on a ``PipelineDefinition`` object.
 
-   .. replacement:: stage-name
-
-      ``$changeStreamSplitLargeEvent``
-
-   .. replacement:: method-name-and-link
-
-      `ChangeStreamSplitLargeEvent() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.ChangeStreamSplitLargeEvent.html>`__
-
-   .. replacement:: stage-specific-info
-
-   .. replacement:: method-description
-
-      splits events exceeding 16 MB into fragments and returns them sequentially in
-      a change stream cursor. The ``splitEvent`` field in each fragment shows the
-      fragment index and total count.
-
-   .. replacement:: more-method-description
+The following example creates a pipeline stage that splits events exceeding
+16 MB into fragments and returns them sequentially in a change stream cursor.
+The ``splitEvent`` field in each fragment shows the fragment index and total
+count.
 
 The following ``LargeDocument`` class models the documents in this example:
 
