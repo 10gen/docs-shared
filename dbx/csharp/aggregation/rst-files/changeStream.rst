@@ -1,20 +1,10 @@
-.. sharedinclude:: dbx/csharp/aggregation/method-intro.rst
+To use the {+csharp-driver-full+} to add a ``$changeStream`` stage to an
+aggregation pipeline, call the
+`ChangeStream() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.ChangeStream.html>`__
+method on a ``PipelineDefinition`` object.
 
-   .. replacement:: stage-name
-
-      ``$changeStream``
-
-   .. replacement:: method-name-and-link
-
-      `ChangeStream() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.ChangeStream.html>`__
-
-   .. replacement:: stage-specific-info
-
-   .. replacement:: method-description
-
-      returns a change stream cursor:
-
-   .. replacement:: more-method-description
+The following example creates a pipeline stage that returns a change stream
+cursor:
 
 .. literalinclude:: /code-examples/tested/csharp/driver/Aggregation/Builders/ChangeStream.snippet.change-stream.cs
    :language: csharp
