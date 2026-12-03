@@ -3,10 +3,16 @@ stage to an aggregation pipeline, call the
 `ChangeStreamSplitLargeEvent() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.ChangeStreamSplitLargeEvent.html>`__
 method on a ``PipelineDefinition`` object.
 
-The following example creates a pipeline stage that splits events exceeding
-16 MB into fragments and returns them sequentially in a change stream cursor.
-The ``splitEvent`` field in each fragment shows the fragment index and total
-count.
+This example performs the following actions:
+
+#. Inserts a document with a ``LargeField`` value close to 16 MB
+#. Enables pre- and post-images on the collection
+#. Opens a change stream that requests the pre- and post-images of the
+   document and applies the ``$changeStreamSplitLargeEvent`` stage
+#. Updates the document's ``LargeField`` with a new value close to
+   16 MB, which generates a change event that exceeds 16 MB
+#. Prints the ``splitEvent`` field of each returned fragment, which
+   identifies the fragment index and the total number of fragments
 
 The following ``LargeDocument`` class models the documents in this example:
 
