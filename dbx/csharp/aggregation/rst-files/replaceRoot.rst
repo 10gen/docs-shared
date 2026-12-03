@@ -1,33 +1,26 @@
+The following ``ImdbData`` class models the embedded
+``imdb`` document:
 
-.. sharedinclude:: dbx/csharp/aggregation/sample-data-movie.rst
-
-The following class models ``ImdbData`` documents:
-
-.. literalinclude:: /dbx/csharp/aggregation/code/ImdbData.cs
+.. literalinclude:: /code-examples/tested/csharp/driver/Aggregation/Builders/Movie.snippet.imdb-data-class.cs
    :language: csharp
 
-.. sharedinclude:: dbx/csharp/aggregation/method-intro.rst
+To use the {+csharp-driver-full+} to add a ``$replaceRoot`` stage to an
+aggregation pipeline, call the `ReplaceRoot()
+<{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.ReplaceRoot.html>`__
+method on a ``PipelineDefinition`` object.
 
-   .. replacement:: stage-name
+The following example creates a pipeline stage that filters for
+``Movie`` documents that have an ``imdb`` field, sorts them by title,
+limits the result to five documents, and replaces each document with its
+embedded ``ImdbData`` document:
 
-      ``$replaceRoot`` 
-  
-   .. replacement:: method-name-and-link 
+.. io-code-block::
+   :copyable: true
 
-      `ReplaceRoot() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.ReplaceRoot.html>`__
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/ReplaceRoot.snippet.replace-root.cs
+      :language: csharp
+      :category: usage example
 
-   .. replacement:: stage-specific-info
-   
-   .. replacement:: method-description
-
-      replaces each input ``Movie`` document with the ``ImdbData`` document stored
-      in its ``Imdb`` property:
-
-   .. replacement:: more-method-description
-
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start replaceRoot
-   :end-before: // end replaceRoot
-   :language: csharp
-   :dedent: 8
-
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/ReplaceRootOutput.txt
+      :language: json
+      :visible: false

@@ -1,28 +1,20 @@
+To use the {+csharp-driver-full+} to add a ``$sort`` stage to an
+aggregation pipeline, call the `Sort()
+<{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.Sort.html>`__
+method on a ``PipelineDefinition`` object.
 
-.. sharedinclude:: dbx/csharp/aggregation/sample-data-movie.rst
+The following example creates a pipeline stage that first filters for
+``Movie`` documents where ``Metacritic`` equals ``100``, then sorts the
+results in descending order by the ``Year`` field and ascending order by
+the ``Title`` field:
 
-.. sharedinclude:: dbx/csharp/aggregation/method-intro.rst
+.. io-code-block::
+   :copyable: true
 
-   .. replacement:: stage-name
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/Sort.snippet.sort.cs
+      :language: csharp
+      :category: usage example
 
-      ``$sort`` 
-
-   .. replacement:: method-name-and-link 
-
-      `Sort() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.Sort.html>`__
-
-   .. replacement:: stage-specific-info
-
-   .. replacement:: method-description
-
-      sorts the input ``Movie`` documents first in descending order by the ``Year``
-      field, then in ascending order by the ``Title`` field:
-
-   .. replacement:: more-method-description
-
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start sort
-   :end-before: // end sort
-   :language: csharp
-   :dedent: 8
-
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/SortOutput.txt
+      :language: json
+      :visible: false

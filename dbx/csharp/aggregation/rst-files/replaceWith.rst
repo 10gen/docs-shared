@@ -1,33 +1,27 @@
+The following ``ImdbData`` class models the embedded documents
+in the ``imdb`` field of each ``Movie``:
 
-.. sharedinclude:: dbx/csharp/aggregation/sample-data-movie.rst
-
-The following class models ``ImdbData`` documents:
-
-.. literalinclude:: /dbx/csharp/aggregation/code/ImdbData.cs
+.. literalinclude:: /code-examples/tested/csharp/driver/Aggregation/Builders/Movie.snippet.imdb-data-class.cs
    :language: csharp
+   :category: usage example
 
-.. sharedinclude:: dbx/csharp/aggregation/method-intro.rst
+To use the {+csharp-driver-full+} to add a ``$replaceWith`` stage to an
+aggregation pipeline, call the `ReplaceWith()
+<{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.ReplaceWith.html>`__
+method on a ``PipelineDefinition`` object.
 
-   .. replacement:: stage-name
+The following example creates a pipeline stage that sorts ``Movie``
+documents alphabetically by title, limits the results to five documents,
+and replaces each ``Movie`` document with the ``ImdbData`` document
+stored in its ``Imdb`` property:
 
-      ``$replaceWith`` 
-  
-   .. replacement:: method-name-and-link 
+.. io-code-block::
+   :copyable: true
 
-      `ReplaceWith() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.ReplaceWith.html>`__
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/ReplaceWith.snippet.replace-with.cs
+      :language: csharp
+      :category: usage example
 
-   .. replacement:: stage-specific-info
-   
-   .. replacement:: method-description
-
-      replaces each input ``Movie`` document with the ``ImdbData``
-      document stored in its ``Imdb`` property:
-
-   .. replacement:: more-method-description
-
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start replaceWith
-   :end-before: // end replaceWith
-   :language: csharp
-   :dedent: 8
-
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/ReplaceWithOutput.txt
+      :language: json
+      :visible: false

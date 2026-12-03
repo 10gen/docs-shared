@@ -1,27 +1,19 @@
+To use the {+csharp-driver-full+} to add a ``$out`` stage to an
+aggregation pipeline, call the `Out()
+<{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.Out.html>`__
+method on a ``PipelineDefinition`` object.
 
-.. sharedinclude:: dbx/csharp/aggregation/sample-data-movie.rst
+The following example creates a pipeline stage that finds movies where
+the value of the ``metacritic`` field is ``100``, sorts them by title,
+and writes the results to the ``top_movies`` collection:
 
-.. sharedinclude:: dbx/csharp/aggregation/method-intro.rst
+.. io-code-block::
+   :copyable: true
 
-   .. replacement:: stage-name
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/Out.snippet.out.cs
+      :language: csharp
+      :category: usage example
 
-      ``$out`` 
-  
-   .. replacement:: method-name-and-link 
-
-      `Out() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.Out.html>`__
-
-   .. replacement:: stage-specific-info
-   
-   .. replacement:: method-description
-
-      writes the results of the pipeline into the ``movies`` collection:
-
-   .. replacement:: more-method-description
-
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start out
-   :end-before: // end out
-   :language: csharp
-   :dedent: 8
-
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/OutOutput.txt
+      :language: json
+      :visible: false

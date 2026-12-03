@@ -1,28 +1,19 @@
+To use the {+csharp-driver-full+} to add a ``$sortByCount`` stage to an
+aggregation pipeline, call the `SortByCount()
+<{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.SortByCount.html>`__
+method on a ``PipelineDefinition`` object.
 
-.. sharedinclude:: dbx/csharp/aggregation/sample-data-movie.rst
+The following example creates a pipeline stage that groups the incoming
+``Movie`` documents by the value of their ``Rated`` field, and then
+returns the number of documents in each group:
 
-.. sharedinclude:: dbx/csharp/aggregation/method-intro.rst
+.. io-code-block::
+   :copyable: true
 
-   .. replacement:: stage-name
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/SortByCount.snippet.sort-by-count.cs
+      :language: csharp
+      :category: usage example
 
-      ``$sortByCount`` 
-
-   .. replacement:: method-name-and-link 
-
-      `SortByCount() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.SortByCount.html>`__
-
-   .. replacement:: stage-specific-info
-
-   .. replacement:: method-description
-
-      groups the incoming ``Movie`` documents by the value of their ``Rated`` field,
-      and then returns the number of documents in each group:
-
-   .. replacement:: more-method-description
-
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start sortByCount
-   :end-before: // end sortByCount
-   :language: csharp
-   :dedent: 8
-
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/SortByCountOutput.txt
+      :language: json
+      :visible: false

@@ -1,28 +1,18 @@
+To use the {+csharp-driver-full+} to add a ``$unionWith`` stage to an
+aggregation pipeline, call the `UnionWith()
+<{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.UnionWith.html>`__
+method on a ``PipelineDefinition`` object.
 
-.. sharedinclude:: dbx/csharp/aggregation/sample-data-movie.rst
+The following example creates a pipeline stage that combines movies with
+a ``Metacritic`` score of ``100`` from the ``sample_mflix.movies``
+collection with movies matching the same criteria:
 
-.. sharedinclude:: dbx/csharp/aggregation/method-intro.rst
+.. io-code-block::
+   :copyable: true
 
-   .. replacement:: stage-name
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/UnionWith.snippet.union-with.cs
+      :language: csharp
+      :category: usage example
 
-      ``$unionWith`` 
-
-   .. replacement:: method-name-and-link 
-
-      `UnionWith() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.UnionWith.html>`__
-
-   .. replacement:: stage-specific-info
-   
-   .. replacement:: method-description
-
-      combines the incoming documents from the ``sample_mflix.movies`` collection
-      with the ``Movie`` documents in the ``sample_mflix.Movies`` collection:
-
-   .. replacement:: more-method-description
-
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start unionWith
-   :end-before: // end unionWith
-   :language: csharp
-   :dedent: 8
-
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/UnionWithOutput.txt
+      :language: json

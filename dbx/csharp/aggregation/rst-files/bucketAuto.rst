@@ -1,40 +1,36 @@
+To use the {+csharp-driver-full+} to add a ``$bucketAuto`` stage to an
+aggregation pipeline, call the `BucketAuto()
+<{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.BucketAuto.html>`__
+method on a ``PipelineDefinition`` object.
 
-.. sharedinclude:: dbx/csharp/aggregation/sample-data-movie.rst
+The following example creates a pipeline stage that evenly distributes
+documents into five buckets by the value of their ``Runtime`` field:
 
-.. sharedinclude:: dbx/csharp/aggregation/method-intro.rst
+.. io-code-block::
+   :copyable: true
 
-   .. replacement:: stage-name
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Pipelines/BucketAuto/BuildersExamples.snippet.bucket-auto.cs
+      :language: csharp
+      :category: usage example
 
-      ``$bucketAuto`` 
-  
-   .. replacement:: method-name-and-link 
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/OutputFiles/BucketAutoOutput.txt
+      :language: json
+      :visible: false
 
-      `BucketAuto() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.BucketAuto.html>`__
-
-   .. replacement:: stage-specific-info
-   
-   .. replacement:: method-description
-
-      evenly distributes documents into five buckets by the value of their ``Runtime``
-      field:
-
-   .. replacement:: more-method-description
-
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start bucketAuto
-   :end-before: // end bucketAuto
-   :language: csharp
-   :dedent: 8
-
-You can use an `AggregateBucketAutoOptions <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.AggregateBucketAutoOptions.html>`__
-object to specify a :wikipedia:`preferred number <Preferred_number>`
--based scheme to set boundary values. 
-The following example performs the same ``$bucketAuto`` operation as the previous
+You can use an `AggregateBucketAutoOptions
+<{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.AggregateBucketAutoOptions.html>`__
+object to specify a :wikipedia:`preferred number
+<Preferred_number>`-based scheme to set boundary values. The following
+example performs the same ``$bucketAuto`` operation as the previous
 example, but also sets the bucket boundaries at powers of 2:
 
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start bucketAutoOptions
-   :end-before: // end bucketAutoOptions
-   :language: csharp
-   :dedent: 8 
+.. io-code-block::
+   :copyable: true
 
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Pipelines/BucketAuto/BuildersExamples.snippet.bucket-auto-options.cs
+      :language: csharp
+      :category: usage example
+
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/OutputFiles/BucketAutoOptionsOutput.txt
+      :language: json
+      :visible: false

@@ -1,25 +1,17 @@
+To use the {+csharp-driver-full+} to add a ``$limit`` stage to an
+aggregation pipeline, call the `Limit()
+<{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.Limit.html>`__
+method on a ``PipelineDefinition`` object.
 
-.. sharedinclude:: dbx/csharp/aggregation/method-intro.rst
+The following example creates a pipeline stage that sorts movies by
+title and limits the result to the first ``5`` documents:
 
-   .. replacement:: stage-name
+.. io-code-block::
+   :copyable: true
 
-      ``$limit`` 
-  
-   .. replacement:: method-name-and-link 
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/Limit.snippet.limit.cs
+      :language: csharp
+      :category: usage example
 
-      `Limit() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.Limit.html>`__
-
-   .. replacement:: stage-specific-info
-
-   .. replacement:: method-description
-
-      limits the number of returned documents to ``10``:
-
-   .. replacement:: more-method-description
-
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start limit
-   :end-before: // end limit
-   :language: csharp
-   :dedent: 8
-
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/LimitOutput.txt
+      :language: json

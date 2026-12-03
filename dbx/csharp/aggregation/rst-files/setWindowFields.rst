@@ -1,33 +1,26 @@
+The following ``WeatherMeasurement`` class represents documents in a
+collection of weather measurements:
 
-The following ``WeatherMeasurement`` class represents documents in a collection
-of weather measurements:
-
-.. literalinclude:: /dbx/csharp/aggregation/code/WeatherMeasurement.cs
+.. literalinclude:: /code-examples/tested/csharp/driver/Aggregation/Builders/SetWindowFields.snippet.weather-measurement-class.cs
    :language: csharp
 
-.. sharedinclude:: dbx/csharp/aggregation/method-intro.rst
+To use the {+csharp-driver-full+} to add a ``$setWindowFields`` stage to
+an aggregation pipeline, call the `SetWindowFields()
+<{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.SetWindowFields.html>`__
+method on a ``PipelineDefinition`` object.
 
-   .. replacement:: stage-name
+The following example creates a pipeline stage that uses the
+``Rainfall`` and ``Temperature`` fields to compute the accumulated
+rainfall, moving average temperature, median temperature, and 90th
+percentile rainfall over the past month for each locality:
 
-      ``$setWindowFields`` 
+.. io-code-block::
+   :copyable: true
 
-   .. replacement:: method-name-and-link 
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/SetWindowFields.snippet.set-window-fields.cs
+      :language: csharp
+      :category: usage example
 
-      `SetWindowFields() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.SetWindowFields.html>`__
-
-   .. replacement:: stage-specific-info
-   
-   .. replacement:: method-description
-
-      uses the ``Rainfall`` and ``Temperature`` fields to compute the accumulated
-      rainfall, moving average temperature, median temperature, and 90th percentile
-      rainfall over the past month for each locality:
-
-   .. replacement:: more-method-description
-
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start setWindowFields
-   :end-before: // end setWindowFields
-   :language: csharp
-   :dedent: 8
-
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/SetWindowFieldsOutput.txt
+      :language: json
+      :visible: false

@@ -1,41 +1,27 @@
+To use the {+csharp-driver-full+} to add a ``$bucket`` stage to an
+aggregation pipeline, call the `Bucket()
+<{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.Bucket.html>`__
+method on a ``PipelineDefinition`` object.
 
-.. sharedinclude:: dbx/csharp/aggregation/sample-data-movie.rst
+The following example creates a pipeline stage that uses a ``$match``
+stage to exclude documents whose ``Runtime`` value falls outside the
+bucket boundaries, then groups the remaining documents by ``Runtime``
+value, inclusive of the lower boundary and exclusive of the upper
+boundary:
 
-.. sharedinclude:: dbx/csharp/aggregation/method-intro.rst
-
-   .. replacement:: stage-name
-
-      ``$bucket``
-
-   .. replacement:: method-name-and-link
-
-      `Bucket() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.Bucket.html>`__
-
-   .. replacement:: stage-specific-info
-   
-   .. replacement:: method-description
-
-      groups incoming documents by the value of their ``Runtime`` field, inclusive
-      of the lower boundary and exclusive of the upper boundary:
-
-   .. replacement:: more-method-description
-
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
+.. literalinclude:: /code-examples/tested/csharp/driver/Aggregation/Pipelines/Bucket/Bucket.snippet.bucket.cs
    :language: csharp
-   :dedent: 8
-   :start-after: // start bucket
-   :end-before: // end bucket
+   :category: usage example
 
-To customize the ``$bucket`` operation, pass an
+Instead of filtering out documents before the ``$bucket`` stage,
+you can pass an
 `AggregateBucketOptions <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.AggregateBucketOptions-1.html>`__
-object to the ``Bucket()`` method.
-The following example performs the same ``$bucket`` operation as the previous example,
-but groups all documents with a ``Runtime`` value greater than ``999`` into the
-default bucket, named ``"Other"``:
+object to the ``Bucket()`` method to specify a default bucket. The
+default bucket captures any document whose ``Runtime`` value falls
+outside the defined boundaries. The following example performs the
+same ``$bucket`` operation as the previous example, but replaces
+the ``$match`` stage with a default bucket named ``"Other"``:
 
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start bucketOptions
-   :end-before: // end bucketOptions
+.. literalinclude:: /code-examples/tested/csharp/driver/Aggregation/Pipelines/Bucket/Bucket.snippet.bucket-options.cs
    :language: csharp
-   :dedent: 8
-
+   :category: usage example

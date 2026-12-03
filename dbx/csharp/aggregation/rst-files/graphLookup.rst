@@ -1,4 +1,3 @@
-
 A collection named ``employees`` has the following documents:
 
 .. code-block:: javascript
@@ -10,55 +9,64 @@ A collection named ``employees`` has the following documents:
    { _id: 5, name: "Asya", reportsTo: "Ron" },
    { _id: 6, name: "Dan", reportsTo: "Andrew" }
 
-The following ``Employee`` class models documents in the ``employees`` collection:
+The following ``Employee`` class models documents in the ``employees``
+collection:
 
-.. literalinclude:: /dbx/csharp/aggregation/code/Employee.cs
+.. literalinclude:: /code-examples/tested/csharp/driver/Aggregation/Builders/GraphLookup.snippet.employee-class.cs
    :language: csharp
 
-.. sharedinclude:: dbx/csharp/aggregation/method-intro.rst
+To use the {+csharp-driver-full+} to add a ``$graphLookup`` stage to an
+aggregation pipeline, call the `GraphLookup()
+<{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.GraphLookup.html>`__
+method on a ``PipelineDefinition`` object.
 
-   .. replacement:: stage-name
+The following example creates a pipeline stage that recursively matches
+on the ``ReportsTo`` and ``Name`` fields in the ``employees``
+collection, returning the reporting hierarchy for each person:
 
-      ``$graphLookup`` 
-  
-   .. replacement:: method-name-and-link 
+.. io-code-block::
+   :copyable: true
 
-      `GraphLookup() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.GraphLookup.html>`__
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/GraphLookup.snippet.graph-lookup-basic.cs
+      :language: csharp
+      :category: usage example
 
-   .. replacement:: stage-specific-info
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/GraphLookupBasicOutput.txt
+      :visible: false
+      :language: json
 
-   .. replacement:: method-description
+You can use an `AggregateGraphLookupOptions
+<{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.AggregateGraphLookupOptions-3.html>`__
+object to specify the depth to recurse and the name of the depth
+field. The following code example performs the same
+``$graphLookup`` operation as the previous example, but specifies
+a maximum recursion depth of ``1``:
 
-      recursively matches on the ``ReportsTo`` and ``Name`` fields in the ``employees``
-      collection, returning the reporting hierarchy for each person:
+.. io-code-block::
+   :copyable: true
 
-   .. replacement:: more-method-description
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/GraphLookup.snippet.graph-lookup-depth.cs
+      :language: csharp
+      :category: usage example
 
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start graphLookupBasic
-   :end-before: // end graphLookupBasic
-   :language: csharp
-   :dedent: 8
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/GraphLookupDepthOutput.txt
+      :visible: false
+      :language: json
 
-You can use an `AggregateGraphLookupOptions <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.AggregateGraphLookupOptions-3.html>`__
-object to specify the depth to recurse and name of the depth field. The following
-code example performs the same ``$graphLookup`` operation as the previous example,
-but specifies a maximum recursion depth of ``1``:
+You can also use an ``AggregateGraphLookupOptions`` object to
+specify a filter that documents must match in order for MongoDB to
+include them in your search. The following code example performs
+the same ``$graphLookup`` operation as the previous examples, but
+includes only ``Employee`` documents where the ``Hobbies`` field
+contains ``"golf"``:
 
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start graphLookupDepth
-   :end-before: // end graphLookupDepth
-   :language: csharp
-   :dedent: 8
+.. io-code-block::
+   :copyable: true
 
-You can also use an ``AggregateGraphLookupOptions`` object to specify a filter that documents
-must match in order for MongoDB to include them in your search. The following code
-example performs the same ``$graphLookup`` operation as the previous examples, but
-includes only ``Employee`` documents where the ``Hobbies`` field contains ``"golf"``:
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/GraphLookup.snippet.graph-lookup-match.cs
+      :language: csharp
+      :category: usage example
 
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start graphLookupMatch
-   :end-before: // end graphLookupMatch
-   :language: csharp
-   :dedent: 8
-
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/GraphLookupMatchOutput.txt
+      :visible: false
+      :language: json

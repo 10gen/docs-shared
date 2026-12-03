@@ -1,28 +1,19 @@
+To use the {+csharp-driver-full+} to add a ``$set`` stage to an
+aggregation pipeline, call the `Set()
+<{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.Set.html>`__
+method on a ``PipelineDefinition`` object.
 
-.. sharedinclude:: dbx/csharp/aggregation/sample-data-movie.rst
+The following example creates a pipeline stage that matches on the
+``Movie`` document with the title ``"The Godfather"`` and sets its
+``Rated`` field to ``"UNRATED"``:
 
-.. sharedinclude:: dbx/csharp/aggregation/method-intro.rst
+.. io-code-block::
+   :copyable: true
 
-   .. replacement:: stage-name
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/Set.snippet.set.cs
+      :language: csharp
+      :category: usage example
 
-      ``$set`` 
-
-   .. replacement:: method-name-and-link 
-
-      `Set() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.Set.html>`__
-
-   .. replacement:: stage-specific-info
-   
-   .. replacement:: method-description
-
-      sets the value of the ``LastUpdated`` field in each ``Movie``
-      document to the value of ``DateTime.Now``:
-
-   .. replacement:: more-method-description
-
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start set
-   :end-before: // end set
-   :language: csharp
-   :dedent: 8
-
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/SetOutput.txt
+      :language: json
+      :visible: false

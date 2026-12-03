@@ -1,106 +1,87 @@
-
-.. sharedinclude:: dbx/csharp/aggregation/projection/sample-data-movie.rst
-
-To use the {+csharp-driver-full+} to add a ``$project`` stage to an aggregation
-pipeline, call the ``Project()`` method on a ``PipelineDefinition`` object and
-pass a ``ProjectionDefinitionBuilder<TDocument>`` object. ``TDocument``
-is the class that represents the documents in your collection.
-
-The following sections show the different ways that you can customize the output
-documents of the ``$project`` stage.
+To add a ``$project`` stage with the {+csharp-driver-full+}, call
+the ``Project()`` method on a ``PipelineDefinition`` object and
+pass a ``ProjectionDefinitionBuilder<TDocument>`` object.
+``TDocument`` is the class that represents the collection's
+documents.
 
 Include Specific Fields in Output Documents
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-To include specific fields when using the .NET/C# driver, call the
-``Include()`` method on the projection builder. You can chain ``Include()`` calls
-to include multiple fields.
+To include specific fields when you use the .NET/C# driver, call the
+``Include()`` method on the projection builder. You can chain
+``Include()`` calls to include multiple fields.
 
-The following code example produces a document that includes only the ``_id``,
-``plot``, and ``title`` fields:
+The following code example produces a document that includes only the
+``_id``, ``plot``, and ``title`` fields:
 
-.. literalinclude:: /dbx/csharp/aggregation/code/projection/ProjectionExamples.cs
-   :language: csharp
-   :dedent: 8
-   :start-after: // start include
-   :end-before: // end include
+.. io-code-block::
+   :copyable: true
 
-The pipeline returns the following document:
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/Project.snippet.include.cs
+      :language: csharp
+      :category: usage example
 
-.. code-block:: javascript
-   :copyable: false
-
-   {
-     "_id" : { "$oid" : "573a1390f29313caabcd42e8" },
-     "plot" : "A group of bandits stage a brazen train hold-up, only to find a
-               determined posse hot on their heels.",
-     "title" : "The Great Train Robbery"
-   }
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/IncludeOutput.txt
+      :language: json
+      :visible: false
 
 Exclude Fields from Output Documents
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-To exclude a field from the result documents when using the .NET/C# driver, call the
-``Exclude()`` method on the projection builder. You can chain ``Exclude()`` calls
-to exclude multiple fields.
+To exclude a field from the result documents when you use the .NET/C#
+driver, call the ``Exclude()`` method on the projection builder. You can
+chain ``Exclude()`` calls to exclude multiple fields.
 
-The following code example produces a document that excludes the ``Type`` field:
+The following code example produces a document that excludes the
+``Type`` field:
 
-.. literalinclude:: /dbx/csharp/aggregation/code/projection/ProjectionExamples.cs
-   :language: csharp
-   :dedent: 8
-   :start-after: // start excludeFields
-   :end-before: // end excludeFields
+.. io-code-block::
+   :copyable: true
 
-By default, result documents always include the ``_id`` field. The following code
-example produces a document that excludes the ``_id`` field but includes the ``plot``
-and ``title`` fields:
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/Project.snippet.exclude-fields.cs
+      :language: csharp
+      :category: usage example
 
-.. literalinclude:: /dbx/csharp/aggregation/code/projection/ProjectionExamples.cs
-   :language: csharp
-   :dedent: 8
-   :start-after: // start excludeId
-   :end-before: // end excludeId
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/ExcludeFieldsOutput.txt
+      :language: json
+      :visible: false
 
-The pipeline results in the following document:
+By default, result documents include the ``_id`` field. The
+following example excludes ``_id`` but includes the ``plot`` and
+``title`` fields:
 
-.. code-block:: javascript
-   :copyable: false
+.. io-code-block::
+   :copyable: true
 
-   {
-     "plot" : "A group of bandits stage a brazen train hold-up, only to find a
-               determined posse hot on their heels.",
-     "title" : "The Great Train Robbery"
-   }
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/Project.snippet.exclude-id.cs
+      :language: csharp
+      :category: usage example
+
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/ExcludeIdOutput.txt
+      :language: json
+      :visible: false
 
 Exclude Fields from Embedded Documents
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-To exclude a field in an embedded document when using the .NET/C# driver, call the
-``Exclude()`` method on the projection builder and pass the path to the corresponding
-class property. You can chain ``Exclude()`` calls to exclude multiple fields.
+To exclude a field in an embedded document when using the .NET or
+.NET/C# driver, call the ``Exclude()`` method on the projection builder
+and pass the path to the corresponding class property. You can
+chain ``Exclude()`` calls to exclude multiple fields.
 
-The following code example produces a document that excludes the ``imdb.id``
-and ``type`` fields:
+The following code example produces a document that excludes the
+``imdb.id`` and ``type`` fields:
 
-.. literalinclude:: /dbx/csharp/aggregation/code/projection/ProjectionExamples.cs
-   :language: csharp
-   :dedent: 8
-   :start-after: // start excludeFieldsEmbedded
-   :end-before: // end excludeFieldsEmbedded
+.. io-code-block::
+   :copyable: true
 
-The pipeline results in the following output:
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/Project.snippet.exclude-fields-embedded.cs
+      :language: csharp
+      :category: usage example
 
-.. code-block:: javascript
-   :copyable: false
-
-   {
-     "plot" : "A group of bandits stage a brazen train hold-up, only to find a
-               determined posse hot on their heels.",
-     "title" : "The Great Train Robbery",
-     ...
-     "imdb" : { "rating" : 7.4000000000000004, "votes" : 9847 }
-   }
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/ExcludeFieldsEmbeddedOutput.txt
+      :language: json
+      :visible: false
 
 .. note:: Use Strings for Embedded ID Fields
 
@@ -113,134 +94,102 @@ Conditionally Exclude Fields
 You can use the variable :variable:`REMOVE` in aggregation expressions
 to conditionally suppress a field:
 
-.. literalinclude:: /dbx/csharp/aggregation/code/projection/ProjectionExamples.cs
-   :language: csharp
-   :dedent: 8
-   :start-after: // start excludeFieldsConditional
-   :end-before: // end excludeFieldsConditional
+.. io-code-block::
+   :copyable: true
+
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/Project.snippet.exclude-fields-conditional.cs
+      :language: csharp
+      :category: usage example
+
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/ExcludeFieldsConditionalOutput.txt
+      :language: json
+      :visible: false
 
 .. note:: No Builder for Conditional Exclusion
 
-   The preceding example uses ``BsonDocument`` objects because the .NET/C# driver
-   doesn't provide a builder to conditionally exclude fields. Other MongoDB
-   language drivers might support this feature. See the
-   `MongoDB driver documentation <https://www.mongodb.com/docs/drivers/>`__ for more
-   information.
-
-If the sampled document contains the ``imdb.votes`` field, the pipeline
-returns a document similar to the following:
-
-.. code-block:: javascript
-   :copyable: false
-
-   {
-     "_id" : { "$oid" : "573a1390f29313caabcd42e8" },
-     "title" : "The Great Train Robbery",
-     "imdb" : { "rating" : 7.4000000000000004, "id" : 439, "votes" : 9847 }
-   }
-
-If the document doesn't contain the ``imdb.votes`` field, the pipeline
-returns a document similar to the following:
-
-.. code-block:: javascript
-   :copyable: false
-
-   {
-     "_id" : { "$oid" : "573a1398f29313caabce94a3" },
-     "title" : "This Is Spinal Tap",
-    "imdb" : { "rating" : 8.0, "id" : 88258 }
-   }
+   The preceding example uses ``BsonDocument`` objects because the
+   .NET/C# driver does not provide a builder to conditionally exclude
+   fields. Other MongoDB language drivers might support this feature.
+   See the `MongoDB driver documentation
+   <https://www.mongodb.com/docs/drivers/>`__ for more information.
 
 Include Computed Fields
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-To include computed fields in the result documents when using the .NET/C# driver,
-call the ``Expression()`` method on the projection builder and pass an expression
-that includes the computed fields. For added type safety, you can define a model
-class for the result documents, like the following ``ProjectedMovie`` class:
+To include computed fields in the result documents when you use the
+.NET/C# driver, call the ``Expression()`` method on the projection
+builder and pass an expression that includes the computed fields. For
+added type safety, you can define a model class for the result
+documents, like the following ``ProjectedMovie`` class:
 
-.. literalinclude:: /dbx/csharp/aggregation/code/projection/ProjectedMovie.cs
+.. literalinclude:: /code-examples/tested/csharp/driver/Aggregation/Builders/Project.snippet.projected-movie-class.cs
    :language: csharp
+   :category: usage example
 
-The following code example produces a document that includes multiple computed
-fields:
+The following code example produces a document that includes multiple
+computed fields:
 
-.. literalinclude:: /dbx/csharp/aggregation/code/projection/ProjectionExamples.cs
-   :language: csharp
-   :dedent: 8
-   :start-after: // start includeFieldsComputed
-   :end-before: // end includeFieldsComputed
+.. io-code-block::
+   :copyable: true
 
-The pipeline results in the following document:
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/Project.snippet.include-fields-computed.cs
+      :language: csharp
+      :category: usage example
 
-.. code-block:: javascript
-   :copyable: false
-
-   {
-     "_id" : { "$oid" : "573a1390f29313caabcd42e8" },
-     "title" : "The Great Train Robbery",
-     "leadActor" : "A.C. Abadie",
-     ...
-   }
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/IncludeFieldsComputedOutput.txt
+      :language: json
+      :visible: false
 
 Project New Array Fields
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-To project new array fields in the result documents when using the .NET/C# driver,
-call the ``Expression()`` method on the projection builder and pass an expression
-that includes the new array fields. For added type safety, you can define a model
-class for the result documents, like the following ``ProjectedMovie`` class:
+To project new array fields in the result documents when you use the
+.NET/C# driver, call the ``Expression()`` method on the projection
+builder and pass an expression that includes the new array fields. For
+added type safety, you can define a model class for the result
+documents, like the following ``ProjectedMovie`` class:
 
-.. literalinclude:: /dbx/csharp/aggregation/code/projection/ProjectedMovie.cs
+.. literalinclude:: /code-examples/tested/csharp/driver/Aggregation/Builders/Project.snippet.projected-movie-class.cs
    :language: csharp
+   :category: usage example
 
-The following code example produces documents that include a new array field,
-``crew``, which contains values from the ``directors`` and ``writers`` fields:
+The following code example produces documents that include a new array
+field, ``crew``, which contains values from the ``directors`` and
+``writers`` fields:
 
-.. literalinclude:: /dbx/csharp/aggregation/code/projection/ProjectionExamples.cs
-   :language: csharp
-   :dedent: 8
-   :start-after: // start newArrayFields
-   :end-before: // end newArrayFields
+.. io-code-block::
+   :copyable: true
 
-The pipeline returns a document similar to the following:
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/Project.snippet.new-array-fields.cs
+      :language: csharp
+      :category: usage example
 
-.. code-block:: javascript
-   :copyable: false
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/NewArrayFieldsOutput.txt
+      :language: json
+      :visible: false
 
-   {
-     "_id" : { "$oid" : "573a1395f29313caabce2297" },
-     "title" : "The Chalk Garden",
-     "leadActor" : "Deborah Kerr",
-     "crew" : ["Ronald Neame", "John Michael Hayes (screenplay)", "Enid Bagnold (from the play by)"]
-   }
+If the array specification includes fields that do not exist in a
+document, the pipeline substitutes ``null`` as the value for that field.
+For example, the following code example projects the fields
+``directors``, ``writers``, and a non-existent field, ``makeupArtists``,
+as elements in a new field named ``crew``:
 
-If the array specification includes fields that are non-existent in a
-document, the pipeline substitutes ``null`` as the value for that
-field. For example, the following code example projects the fields ``directors``, ``writers``,
-and a non-existent field, ``makeupArtists``, as elements in a new field named ``crew``:
+.. io-code-block::
+   :copyable: true
 
-.. literalinclude:: /dbx/csharp/aggregation/code/projection/ProjectionExamples.cs
-   :language: csharp
-   :dedent: 8
-   :start-after: // start nonExistentNewArrayFields
-   :end-before: // end nonExistentNewArrayFields
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/Project.snippet.non-existent-new-array-fields.cs
+      :language: csharp
+      :category: usage example
 
-The pipeline returns a document similar to the following:
-
-.. code-block:: javascript
-   :copyable: false
-
-   {
-     "_id" : { "$oid" : "573a1399f29313caabced0d9" },
-     "crew" : [["Bill Kroyer"], ["Jim Cox (screenplay)", "Diana Young (original stories)"], null]
-   }
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/NonExistentNewArrayFieldsOutput.txt
+      :language: json
+      :visible: false
 
 .. note:: Builders Class Prevents Missing Fields
 
-   The preceding example uses ``BsonDocument`` objects because the .NET/C# driver
-   raises a compile-time error if you try to use builders to add a missing field to
-   an array. Other MongoDB language drivers might support this feature. See the
-   `MongoDB driver documentation <https://www.mongodb.com/docs/drivers/>`__ for more
-   information.
-
+   The preceding example uses ``BsonDocument`` objects because the
+   .NET/C# driver returns a compile-time error if you try to use
+   builders to add a missing field to an array. Other MongoDB
+   language drivers might support this feature. See the `MongoDB
+   driver documentation <https://www.mongodb.com/docs/drivers/>`__
+   for more information.

@@ -1,31 +1,22 @@
+To use the {+csharp-driver-full+} to add a ``$group`` stage to an
+aggregation pipeline, call the `Group()
+<{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.Group.html>`__
+method on a ``PipelineDefinition`` object.
 
-.. sharedinclude:: dbx/csharp/aggregation/sample-data-movie.rst
+The following example creates a pipeline stage that groups documents by
+the value of their ``Rated`` field. Each group's rating is shown in a
+field named ``Rating`` in each output document. Each output document
+also contains fields named ``TotalRuntime``, ``MedianRuntime``, and
+``NinetiethPercentileRuntime``, which store the total, median, and 90th
+percentile runtime values for movies in each group.
 
-.. sharedinclude:: dbx/csharp/aggregation/method-intro.rst
+.. io-code-block::
+   :copyable: true
 
-   .. replacement:: stage-name
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/Group.snippet.group.cs
+      :language: csharp
+      :category: usage example
 
-      ``$group``
-
-   .. replacement:: method-name-and-link
-
-      `Group() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.Group.html>`__
-
-   .. replacement:: stage-specific-info
-   
-   .. replacement:: method-description
-
-      groups documents by the value of their ``Rated`` field. Each group's rating
-      is shown in a field named ``Rating`` in each output document. Each output
-      document also contains fields named ``TotalRuntime``, ``MedianRuntime``, and
-      ``NinetiethPercentileRuntime``, which store the total, median, and 90th
-      percentile runtime values for movies in each group.
-      
-   .. replacement:: more-method-description
-
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start group
-   :end-before: // end group
-   :language: csharp
-   :dedent: 8
-
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/GroupOutput.txt
+      :language: json
+      :visible: false

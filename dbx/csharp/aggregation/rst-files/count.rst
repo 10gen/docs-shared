@@ -1,28 +1,13 @@
+To use the {+csharp-driver-full+} to add a ``$count`` stage to an
+aggregation pipeline, call the `Count()
+<{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.Count.html>`__
+method on a ``PipelineDefinition`` object.
 
-.. sharedinclude:: dbx/csharp/aggregation/sample-data-movie.rst
+The following example creates a pipeline stage that returns a count of
+all documents in the ``movies`` collection where the ``metacritic``
+field has the value ``100``:
 
-.. sharedinclude:: dbx/csharp/aggregation/method-intro.rst
-
-   .. replacement:: stage-name
-
-      ``$count`` 
-
-   .. replacement:: method-name-and-link 
-
-      `Count() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.Count.html>`__
-
-   .. replacement:: stage-specific-info
-   
-   .. replacement:: method-description
-
-      counts the number of input documents and returns a document with the count as
-      its value:
-
-   .. replacement:: more-method-description
-
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start count
-   :end-before: // end count
+.. literalinclude:: /code-examples/tested/csharp/driver/Aggregation/Builders/Count.snippet.count.cs
    :language: csharp
-   :dedent: 8
-
+   :copyable: true
+   :category: usage example

@@ -1,26 +1,18 @@
+To use the {+csharp-driver-full+} to add a ``$skip`` stage to an
+aggregation pipeline, call the `Skip()
+<{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.Skip.html>`__
+method on a ``PipelineDefinition`` object.
 
-.. sharedinclude:: dbx/csharp/aggregation/method-intro.rst
+The following example creates a pipeline stage that sorts movies by
+title and ID and skips the first ``5`` documents:
 
-   .. replacement:: stage-name
+.. io-code-block::
+   :copyable: true
 
-      ``$skip`` 
+   .. input:: /code-examples/tested/csharp/driver/Aggregation/Builders/Skip.snippet.skip.cs
+      :language: csharp
+      :category: usage example
 
-   .. replacement:: method-name-and-link 
-
-      `Skip() <{+csharp-api-docs+}/MongoDB.Driver/MongoDB.Driver.PipelineStageDefinitionBuilder.Skip.html>`__
-
-   .. replacement:: stage-specific-info
-   
-   .. replacement:: method-description
-
-      skips the first five documents in the input and passes
-      the remaining documents to the next stage in the pipeline:
-
-   .. replacement:: more-method-description
-
-.. literalinclude:: /dbx/csharp/aggregation/code/BuildersExamples.cs
-   :start-after: // start skip
-   :end-before: // end skip
-   :language: csharp
-   :dedent: 8
-
+   .. output:: /code-examples/tested/csharp/driver/Aggregation/Builders/OutputFiles/SkipOutput.txt
+      :language: json
+      :visible: false
