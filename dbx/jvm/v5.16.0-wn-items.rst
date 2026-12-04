@@ -14,5 +14,7 @@
 - Fixes an issue where the driver ignored connection string options,
   such as ``maxIdleTimeMS`` and ``tlsAllowInvalidHostnames``, when the
   JVM default locale was Turkish (``tr-TR``). The driver now uses
-  ``Locale.ROOT`` when it normalizes the case of connection string
-  options, read preferences, write concerns, and compressor names.
+  the locale-neutral ``Locale.ROOT`` when it normalizes the case of
+  connection string options, read preferences, write concerns, and
+  compressor names, so the JVM default locale no longer affects how
+  the driver parses these values.
