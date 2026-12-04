@@ -1,3 +1,13 @@
+.. important::
+
+   The {+driver-short+} 5.16 includes fixes for the following CVEs:
+
+   - `CVE-2026-141347 <https://www.cve.org/CVERecord?id=CVE-2026-141347>`__
+
+   For the latest information about MongoDB security updates, see
+   `MongoDB Security Bulletins
+   <https://www.mongodb.com/resources/products/alerts>`__.
+
 - Reduces OpenTelemetry tracing overhead by building span attributes
   only for spans that the sampler records.
 
