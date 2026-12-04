@@ -1,0 +1,24 @@
+- Fixes an issue where the POJO codec loaded and instantiated any
+  class on the application's classpath that a document's discriminator
+  field named. The driver now resolves a discriminator only to a class
+  that is assignable to the expected type and throws a
+  ``CodecConfigurationException`` for any other class. This issue
+  affects driver versions 3.5.0 through 5.15.0. To learn more, see
+  `JAVA-6267 <https://jira.mongodb.org/browse/JAVA-6267>`__ and
+  `CVE-2026-141347
+  <https://www.cve.org/CVERecord?id=CVE-2026-141347>`__.
+
+.. warning:: Restrict Loaded Classes Without Upgrading
+
+   If you can't upgrade to v5.16.0 and your application decodes POJOs
+   from documents that external sources can write, add a check in your
+   application layer that verifies which classes the driver loads.
+
+- Reduces OpenTelemetry tracing overhead by building span attributes
+  only for spans that the sampler records.
+
+- Fixes an issue where the driver ignored connection string options,
+  such as ``maxIdleTimeMS`` and ``tlsAllowInvalidHostnames``, when the
+  JVM default locale was Turkish (``tr-TR``). The driver now uses
+  ``Locale.ROOT`` when it normalizes the case of connection string
+  options, read preferences, write concerns, and compressor names.
