@@ -1,6 +1,3 @@
-Post-Quantum Cryptography and TLS
----------------------------------
-
 Post-quantum cryptography (PQC) can help protect your data from
 harvest-now-decrypt-later (HNDL) attacks, which collect data that might
 be decrypted later by quantum computers. PQC uses cryptographic
