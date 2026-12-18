@@ -1,0 +1,5 @@
+- Adds OpenTelemetry context propagation to log records.
+
+- Adds support for specifying arbitrary command options on the
+  ``ChangeStreamIterable``, ``ChangeStreamPublisher``,
+  ``AggregateIterable``, and ``AggregatePublisher`` APIs.
